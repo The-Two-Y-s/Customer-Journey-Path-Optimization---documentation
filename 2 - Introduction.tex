@@ -1,0 +1,88 @@
+\chapter{INTRODUCTION}
+\section {Background of the Study}
+
+Modern data-driven applications increasingly rely on real-time data processing and distributed system architectures to support large-scale operations. From e-commerce platforms and cloud service providers to financial technology systems and monitoring infrastructures, real-time data ingestion and analysis have become critical components of operational decision-making. These systems depend fundamentally on Internet protocols operating across multiple layers of the TCP/IP model, including application-layer protocols such as HTTP and WebSocket, transport-layer protocols such as TCP, and security mechanisms such as TLS.
+
+Despite the widespread use of these technologies, there is often a disconnect between theoretical knowledge of Internet protocol layering and practical implementation in distributed systems. Many academic projects focus primarily on application functionality without explicitly demonstrating how multi-layer protocol interactions enable secure, reliable, and scalable communication.
+
+This study aims to bridge that gap by designing and implementing a Real-Time Distributed Data Processing and Monitoring Platform that explicitly integrates and evaluates multi-layer Internet protocols within a production-oriented architecture.
+
+%=================== STATEMENT OF THE PROBLEM ===================%
+\section{Statement of the Problem}
+Traditional web-based data systems commonly rely on stateless request-response communication models such as HTTP polling, which can introduce latency, inefficiency, and scalability challenges when handling continuous streaming data. Additionally, inadequate integration of security mechanisms at different protocol layers may expose systems to vulnerabilities such as unauthorized access, data interception, and denial-of-service attacks.
+
+There is a need for a system that:
+
+\begin{itemize}
+    \item Efficiently supports real-time bidirectional communication,
+    \item Demonstrates clear interaction between application, transport, and network layers,
+    \item Ensures secure communication using modern encryption and authentication mechanisms,
+    \item Maintains scalability and robustness under distributed deployment conditions.
+\end{itemize}
+
+This project addresses these challenges by developing a secure, real-time distributed data processing platform built upon layered Internet protocol principles.
+
+%=================== OBJECTIVES ===================%
+\section{Objectives}
+The primary objective of this project is to design and implement a secure, scalable, and real-time distributed data processing and monitoring system that demonstrates practical integration of Internet protocol layers.
+
+The specific objectives are:
+
+\begin{enumerate}
+    \item To implement real-time data ingestion and streaming using WebSocket communication.
+    \item To develop RESTful APIs over HTTPS for structured and secure client-server interaction.
+    \item To demonstrate the interaction between application-layer, transport-layer, and network-layer protocols within a distributed architecture.
+    \item To integrate security mechanisms including TLS encryption, JWT-based authentication, and rate limiting.
+    \item To evaluate system performance in terms of latency, throughput, and reliability.
+    \item To deploy the system in a containerized environment simulating production-level infrastructure.
+\end{enumerate}
+
+%=================== TARGET USER ===================%
+\section{Target Users}
+
+The primary target users of this system include:
+
+\begin{itemize}
+    \item Data engineers and developers who require real-time monitoring and processing tools.
+    \item Organizations seeking scalable data-stream processing platforms.
+    \item Academic institutions aiming to demonstrate practical Internet protocol implementation.
+    \item Technical recruiters and industry professionals evaluating distributed system design capabilities.
+\end{itemize}
+
+The platform is designed with a data-oriented perspective, making it particularly relevant to companies operating in cloud computing, e-commerce, financial technology, and analytics-driven environments.
+
+%=================== SCOPE OFNTHE PROJECT ===================%
+\section{Scope of the Project}
+
+
+This project focuses on the design and implementation of a secure, real-time distributed data processing and monitoring platform that demonstrates multi-layer Internet protocol interaction within a practical system architecture. The scope of the project is divided into core functional features and architectural components.
+
+\subsection{Core Features}
+
+The core functional features of the system include:
+
+\begin{itemize}
+    \item \textbf{Real-Time Data Ingestion:} Continuous streaming of data from simulated or external sources into the processing pipeline.
+    \item \textbf{Real-Time Streaming Communication:} Bidirectional communication between client and server using WebSocket protocol.
+    \item \textbf{RESTful API Services:} Structured request-response interactions over HTTPS for data retrieval, authentication, and configuration.
+    \item \textbf{Data Processing and Aggregation:} Real-time computation of metrics and statistical summaries.
+    \item \textbf{Persistent Storage:} Storage of processed data and system logs in a relational database.
+    \item \textbf{Authentication and Authorization:} Secure user access using JWT-based authentication mechanisms.
+    \item \textbf{Monitoring Dashboard:} Visualization of live and historical data through a web-based interface.
+\end{itemize}
+
+\subsection{Architectural Scope}
+
+The architectural scope defines the system boundaries and protocol-layer interactions:
+
+\begin{itemize}
+    \item \textbf{Application Layer:} Implementation of HTTP/HTTPS and WebSocket protocols for communication between distributed components.
+    \item \textbf{Transport Layer:} Reliable data transmission using TCP, ensuring ordered and error-checked delivery.
+    \item \textbf{Security Layer:} Integration of TLS encryption to provide confidentiality and integrity of transmitted data.
+    \item \textbf{Network Layer:} Use of IPv4/IPv6 addressing and routing to enable distributed connectivity.
+    \item \textbf{Containerized Deployment:} Service isolation and deployment using Docker containers.
+    \item \textbf{Reverse Proxy Configuration:} Use of a reverse proxy server to manage traffic routing and secure external access.
+    \item \textbf{Performance and Security Evaluation:} Measurement of latency, throughput, and system robustness under simulated workloads.
+\end{itemize}
+
+The project does not include large-scale distributed orchestration across multiple cloud regions, advanced consensus protocols, or enterprise-level fault tolerance mechanisms. Instead, it delivers a production-oriented prototype that clearly demonstrates layered Internet protocol interactions, distributed system principles, and secure real-time data processing within a manageable academic scope.

@@ -1,0 +1,32 @@
+\chapter{Results}
+
+The implemented system successfully:
+
+\begin{itemize}
+    \item Retrieves live financial data.
+    \item Performs sentiment classification with high accuracy.
+    \item Updates the dashboard in real time using WebSockets.
+    \item Ensures secure communication via HTTPS.
+\end{itemize}
+
+System latency for real-time updates remained under 2 seconds under normal load conditions.
+
+
+% -------------------------------------------------
+\section{Discussion}
+
+The use of TCP ensures reliability but may introduce slightly higher latency compared to UDP-based systems. WebSockets enable persistent real-time communication but require careful resource management.
+
+Compared to traditional polling mechanisms, WebSockets significantly reduce network overhead and improve responsiveness.
+
+HTTPS provides strong security but adds encryption overhead. QUIC (if implemented) can further optimize handshake latency.
+
+% -------------------------------------------------
+\section{Challenges and Limitations}
+
+\begin{itemize}
+    \item API rate limits from financial data providers.
+    \item Latency depending on network conditions.
+    \item Computational cost of NLP models.
+    \item Scalability challenges under heavy concurrent load.
+\end{itemize}

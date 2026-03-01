@@ -1,0 +1,43 @@
+\chapter{Methodology}
+
+\section{System Overview}
+
+The "Customer Journey Path Optimization" system models user interactions as a directed graph $G = (V, E)$. Each node represents a state (e.g., Home, Search, Product Page), and each edge represents a transition between states. The primary goal is to identify the most probable path from a starting state to a target conversion state (e.g., Checkout).
+
+\section{Methodological Framework}
+
+The development and analysis methodology follows these key steps:
+
+\begin{enumerate}
+    \item \textbf{Data Preprocessing:} Grouping raw clickstream data by \texttt{session\_id} and calculating the frequency of transitions between states.
+    \item \textbf{Graph Construction:} Representing states as nodes and transitions as edges. Edge weights are derived from transition probabilities $p(u,v)$ using the formula:
+    \[ w(u,v) = -\log(p(u,v)) \]
+    This transformation turns the product of probabilities into a sum of non-negative weights, suitable for shortest-path algorithms.
+    \item \textbf{Path Optimization:} Applying \textbf{Dijkstra's Algorithm} to find the path that minimizes the total weight (maximizing the path probability).
+    \item \textbf{Evaluation:} Comparing optimized paths across different datasets (e-Shop Clothing, RecSys 2015, Retailrocket) and synthetic data.
+\end{enumerate}
+
+\section{Sample Data Structure}
+
+The system utilizes an enhanced synthetic dataset mimicking real-world behavior. The structure of the \texttt{enhanced\_synthetic\_journey.csv} file is summarized below:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Feature} & \textbf{Description} \\ \hline
+\texttt{session\_id} & Unique identifier for each user session. \\ \hline
+\texttt{step} & Sequential step number within the session. \\ \hline
+\texttt{timestamp} & Date and time of the interaction. \\ \hline
+\texttt{location} & Simulated user location (e.g., Poland, Other). \\ \hline
+\texttt{source} & The state the user is currently visiting. \\ \hline
+\texttt{target} & The state the user transitions to next. \\ \hline
+\texttt{category} & Product category if applicable (e.g., Skirts, Blouses). \\ \hline
+\texttt{price} & Numerical price of the viewed product. \\ \hline
+\texttt{is\_high\_price} & Binary flag for products priced over \$200. \\ \hline
+\end{tabular}
+\caption{Synthetic Clickstream Data Features}
+\label{table:data_structure}
+\end{table}
+
+This structured approach ensures that the path optimization is grounded in empirical transition patterns observed in e-commerce behavior.
